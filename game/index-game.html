@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vista previa - Minijuego RPG</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/game.css">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: #160d1f;
+    }
+  </style>
+</head>
+<body>
+  <section class="rpg-adventure" id="rpg-adventure" aria-labelledby="rpg-title">
+    <div class="rpg-adventure-card">
+      <p class="rpg-eyebrow">Minijuego RPG</p>
+      <h2 id="rpg-title">Una aventura especial te espera</h2>
+      <p>Escoge a tu gatito y encuentra el concierto</p>
+      <div class="rpg-launch-actions">
+        <button class="rpg-primary-btn" id="rpg-start-btn" type="button">Comenzar aventura</button>
+        <button class="rpg-secondary-btn" id="rpg-continue-btn" type="button" hidden>Continuar aventura</button>
+        <button class="rpg-secondary-btn" id="rpg-new-btn" type="button" hidden>Nueva aventura</button>
+      </div>
+    </div>
+
+    <div class="rpg-game-shell" id="rpg-game-shell" hidden>
+      <div class="rpg-toolbar" aria-label="Controles del juego">
+        <div class="rpg-status" aria-live="polite">
+          <span id="rpg-zone-label">Casa</span>
+          <span id="rpg-save-label">Sin guardar</span>
+        </div>
+        <div class="rpg-toolbar-actions">
+          <button id="rpg-pause-btn" type="button">Pausa</button>
+          <button id="rpg-sound-btn" type="button" aria-pressed="true">Sonido</button>
+          <button id="rpg-fullscreen-btn" type="button">Pantalla completa</button>
+          <button id="rpg-exit-btn" type="button">Salir</button>
+        </div>
+      </div>
+
+      <div class="rpg-stage-wrap" aria-label="Escenario del minijuego">
+        <canvas id="rpg-canvas" width="384" height="216" aria-label="Aventura RPG 2D"></canvas>
+        <div class="rpg-dialogue" id="rpg-dialogue" hidden></div>
+        <div class="rpg-overlay" id="rpg-overlay" hidden></div>
+        <div class="rpg-touch-controls" id="rpg-touch-controls" aria-label="Controles tactiles">
+          <div class="rpg-dpad" aria-label="Cruceta">
+            <button type="button" data-dir="up" aria-label="Arriba">▲</button>
+            <button type="button" data-dir="left" aria-label="Izquierda">◀</button>
+            <button type="button" data-dir="down" aria-label="Abajo">▼</button>
+            <button type="button" data-dir="right" aria-label="Derecha">▶</button>
+          </div>
+          <button class="rpg-action-touch" id="rpg-action-touch" type="button" aria-label="Interactuar">E</button>
+        </div>
+      </div>
+
+      <aside class="rpg-panel" aria-label="Estado de la aventura">
+        <div>
+          <h3>Objetivo</h3>
+          <p id="rpg-objective">Escoge a tu gatito para iniciar la aventura.</p>
+        </div>
+        <div>
+          <h3>Inventario</h3>
+          <ul id="rpg-inventory"></ul>
+        </div>
+        <div>
+          <h3>Misiones</h3>
+          <ul id="rpg-missions"></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>

@@ -9,8 +9,9 @@
     <meta name="theme-color" content="#160b14">
     <link rel="icon" type="image/png" href="imagenes/Portada.png">
     <link rel="preload" as="image" href="imagenes/Portada.png">
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@300;400;600&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="historia.css">
 </head>
 
 <body class="is-intro">
@@ -71,9 +72,79 @@
         <span id="book-progress-fill"></span>
     </div>
 
+    <!-- NUESTRA HISTORIA · MINIJUEGO -->
+    <h2 class="love-game-heading">Nuestra historia</h2>
+    <p class="love-game-sub">Presiona START y camina por cada recuerdo ✨</p>
+
+    <section class="love-game" id="love-game" tabindex="-1" aria-label="Nuestra historia en modo aventura">
+        <header class="lg-topbar">
+            <span class="lg-brand"><i class="lg-led" aria-hidden="true"></i>LOVE SYSTEM</span>
+            <span class="lg-cart">CARTRIDGE 01 <b>♥</b></span>
+        </header>
+
+        <div class="lg-console">
+            <div class="lg-hud">
+                <div class="lg-player">
+                    <small>PLAYER 1</small>
+                    <strong id="lg-player-name">Player</strong>
+                </div>
+                <div class="lg-level">
+                    <span id="lg-level-label">LV. 01 · EL COMIENZO</span>
+                    <div class="lg-level-bar"><span id="lg-level-fill"></span></div>
+                </div>
+                <div class="lg-count">
+                    <strong><b>♥</b> <span id="lg-count">0</span> / <span id="lg-total">16</span></strong>
+                    <small>RECUERDOS</small>
+                </div>
+            </div>
+
+            <div class="lg-screen">
+                <canvas id="lg-canvas" width="1280" height="720" role="img" aria-label="Escenario pixel art de nuestra historia"></canvas>
+                <div class="lg-scanlines" aria-hidden="true"></div>
+            </div>
+
+            <div class="lg-dialog" id="lg-dialog" aria-live="polite">
+                <span class="lg-dialog-icon" id="lg-dialog-icon" aria-hidden="true">✦</span>
+                <div class="lg-dialog-body">
+                    <p class="lg-dialog-title" id="lg-dialog-title">LOVE SYSTEM</p>
+                    <p class="lg-dialog-text" id="lg-dialog-text">Cargando cartucho...</p>
+                    <p class="lg-dialog-effect" id="lg-dialog-effect"></p>
+                </div>
+                <button class="lg-continue" id="lg-continue" type="button">START ▶</button>
+            </div>
+
+            <div class="lg-controls">
+                <div class="lg-pad">
+                    <div class="lg-pad-buttons">
+                        <button type="button" tabindex="-1" data-lg-key="left" aria-label="Caminar a la izquierda">←</button>
+                        <button type="button" tabindex="-1" data-lg-key="right" aria-label="Caminar a la derecha">→</button>
+                    </div>
+                    <small>CAMINAR</small>
+                </div>
+                <div class="lg-tagline">
+                    <small>HECHO PARA JUGAR JUNTOS</small>
+                    <p>Una aventura, infinitos niveles.</p>
+                </div>
+                <div class="lg-pad">
+                    <div class="lg-pad-buttons">
+                        <button type="button" tabindex="-1" class="lg-jump" data-lg-key="jump" aria-label="Saltar">↑</button>
+                    </div>
+                    <small>SALTAR</small>
+                </div>
+            </div>
+        </div>
+
+        <footer class="lg-footer">
+            <span>♦ SIN PRISA. SIN GAME OVER.</span>
+            <button id="lg-restart" type="button">↻ NUEVA PARTIDA</button>
+            <span class="lg-keys">← → / A D · ESPACIO</span>
+        </footer>
+    </section>
+
 </main>
 
 <script type="module" src="script.js"></script>
+<script type="module" src="historia.js"></script>
 
 </body>
 </html>

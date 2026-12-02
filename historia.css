@@ -1,0 +1,471 @@
+/* =========================================================
+   LOVE SYSTEM · Minijuego pixel-art bajo el libro
+   ========================================================= */
+
+.love-game-heading {
+    margin-top: 54px;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1;
+    text-align: center;
+    background: linear-gradient(135deg, #ffd36d 10%, #ff5c8f 52%, #f8f4ff 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 24px rgba(255, 86, 144, 0.2);
+}
+
+.love-game-sub {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+
+.love-game {
+    --lg-bg: #14131f;
+    --lg-panel: #1a1928;
+    --lg-line: #2e2b45;
+    --lg-text: #d8d2ee;
+    --lg-muted: #8f88ad;
+    --lg-pink: #ff6b9a;
+    --lg-gold: #ffd36d;
+
+    /* Se ajusta para que la consola completa quepa en pantalla */
+    width: 94%;
+    max-width: 880px;
+    width: min(880px, calc(100vw - 24px), max(560px, calc((100vh - 390px) * 1.78 + 60px)));
+    margin: 22px auto 10px;
+    padding: 10px 14px 8px;
+    border: 2px solid var(--lg-line);
+    border-radius: 14px;
+    background: var(--lg-bg);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.45),
+        0 0 46px rgba(173, 98, 255, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    color: var(--lg-text);
+    font-family: 'Press Start 2P', monospace;
+    outline: none;
+}
+
+.love-game:focus-visible {
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 0 3px var(--focus-ring, rgba(255, 211, 109, 0.34));
+}
+
+.lg-topbar,
+.lg-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--lg-muted);
+    font-size: 8px;
+    letter-spacing: 0.12em;
+}
+
+.lg-topbar {
+    padding: 4px 4px 10px;
+}
+
+.lg-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lg-led {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--lg-gold);
+    box-shadow: 0 0 8px var(--lg-gold);
+    animation: lgBlink 2.4s steps(1) infinite;
+}
+
+.lg-cart b,
+.lg-count b {
+    color: var(--lg-pink);
+    font-weight: 400;
+}
+
+.lg-console {
+    padding: 12px;
+    border: 2px solid var(--lg-line);
+    border-radius: 8px;
+    background: var(--lg-panel);
+}
+
+.lg-hud {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.lg-player small,
+.lg-count small {
+    display: block;
+    color: var(--lg-pink);
+    font-size: 7px;
+    letter-spacing: 0.1em;
+}
+
+.lg-player small {
+    margin-bottom: 7px;
+}
+
+.lg-player strong {
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.lg-level {
+    color: #b9b2d6;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+    text-align: center;
+}
+
+.lg-level-bar {
+    height: 5px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--lg-line);
+}
+
+.lg-level-bar span {
+    display: block;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--lg-gold), var(--lg-pink));
+    transition: width 0.3s linear;
+}
+
+.lg-count {
+    text-align: right;
+}
+
+.lg-count strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.lg-count small {
+    color: var(--lg-muted);
+}
+
+.lg-screen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 2px solid var(--lg-line);
+    border-radius: 4px;
+    background: #0d0c16;
+}
+
+/* Navegadores sin aspect-ratio (Safari < 15, Android antiguos) */
+@supports not (aspect-ratio: 16 / 9) {
+    .lg-screen {
+        height: 0;
+        padding-top: 56.25%;
+    }
+
+    .lg-screen canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
+.lg-screen canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.lg-scanlines {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 3px);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.lg-dialog {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    min-height: 104px;
+    margin-top: 12px;
+    padding: 14px 16px;
+    border: 2px solid var(--lg-line);
+    border-radius: 6px;
+    background: #151422;
+}
+
+.lg-dialog.is-new {
+    animation: lgDialogIn 0.35s ease;
+}
+
+.lg-dialog-icon {
+    min-width: 30px;
+    color: var(--lg-gold);
+    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    font-size: 24px;
+    text-align: center;
+}
+
+.lg-dialog-title {
+    margin-bottom: 8px;
+    color: var(--lg-pink);
+    font-size: 8px;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+}
+
+.lg-dialog-text {
+    color: #efeaff;
+    font-family: 'VT323', monospace;
+    font-size: 1.34rem;
+    line-height: 1.22;
+}
+
+.lg-dialog-effect {
+    margin-top: 6px;
+    color: var(--lg-gold);
+    font-family: 'VT323', monospace;
+    font-size: 1.16rem;
+}
+
+.lg-dialog-effect:empty {
+    display: none;
+}
+
+.lg-continue,
+.lg-pad button,
+#lg-restart {
+    font-family: 'Press Start 2P', monospace;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.lg-continue {
+    padding: 14px 14px;
+    border: 2px solid var(--lg-gold);
+    border-radius: 2px;
+    background: #1e1c2e;
+    color: var(--lg-gold);
+    font-size: 9px;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 rgba(255, 211, 109, 0.35);
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    animation: lgPulse 1.6s ease-in-out infinite;
+}
+
+.lg-continue:hover,
+.lg-continue:focus-visible {
+    outline: none;
+    background: var(--lg-gold);
+    color: #1a1928;
+}
+
+.lg-continue:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgba(255, 211, 109, 0.35);
+}
+
+.lg-continue.is-hidden {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lg-controls {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.lg-pad-buttons {
+    display: flex;
+}
+
+.lg-pad-buttons button + button {
+    margin-left: 8px;
+}
+
+.lg-pad button {
+    width: 54px;
+    height: 48px;
+    border: 2px solid #3a3756;
+    border-radius: 4px;
+    background: #232136;
+    color: #ffffff;
+    font-size: 16px;
+    box-shadow: 0 4px 0 #0c0b14;
+    touch-action: none;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
+}
+
+.lg-pad button.is-pressed,
+.lg-pad button:active {
+    transform: translateY(3px);
+    background: #2f2c48;
+    box-shadow: 0 1px 0 #0c0b14;
+}
+
+.lg-pad .lg-jump {
+    border-color: #c27aa8;
+    background: #8a4f78;
+}
+
+.lg-pad .lg-jump.is-pressed,
+.lg-pad .lg-jump:active {
+    background: #a35d8e;
+}
+
+.lg-pad small {
+    display: block;
+    margin-top: 9px;
+    color: var(--lg-muted);
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    text-align: center;
+}
+
+.lg-tagline {
+    text-align: center;
+}
+
+.lg-tagline small {
+    color: var(--lg-muted);
+    font-size: 7px;
+    letter-spacing: 0.12em;
+}
+
+.lg-tagline p {
+    margin-top: 6px;
+    color: var(--lg-text);
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+}
+
+.lg-footer {
+    padding: 12px 4px 4px;
+    font-size: 7px;
+}
+
+#lg-restart {
+    padding: 6px;
+    border: 0;
+    background: none;
+    color: var(--lg-pink);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+}
+
+#lg-restart:hover,
+#lg-restart:focus-visible {
+    outline: none;
+    color: var(--lg-gold);
+}
+
+@keyframes lgBlink {
+    0%, 70% { opacity: 1; }
+    71%, 100% { opacity: 0.25; }
+}
+
+@keyframes lgPulse {
+    0%, 100% { box-shadow: 3px 3px 0 rgba(255, 211, 109, 0.35); }
+    50% { box-shadow: 3px 3px 0 rgba(255, 211, 109, 0.35), 0 0 16px rgba(255, 211, 109, 0.35); }
+}
+
+@keyframes lgDialogIn {
+    from { opacity: 0.4; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+    .love-game {
+        padding: 8px 8px 6px;
+        border-radius: 10px;
+    }
+
+    .lg-console {
+        padding: 8px;
+    }
+
+    .lg-hud {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .lg-level {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .lg-dialog {
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .lg-continue {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .lg-continue.is-hidden {
+        display: none;
+    }
+
+    .lg-dialog-text {
+        font-size: 1.22rem;
+    }
+
+    .lg-tagline small {
+        display: none;
+    }
+
+    .lg-tagline p {
+        font-size: 1.05rem;
+    }
+
+    .lg-pad button {
+        width: 58px;
+        height: 54px;
+    }
+
+    .lg-keys {
+        display: none;
+    }
+}

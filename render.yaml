@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: libro-de-aventuras
+    runtime: static
+    buildCommand: echo "Sitio estatico, sin build"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /musica/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /momentos/*
+        name: Cache-Control
+        value: public, max-age=604800

@@ -1067,6 +1067,8 @@ function resetBookPose(book) {
 
 document.addEventListener("keydown", (event) => {
     if (!bookInitialized || !document.body.classList.contains("experience-started")) return;
+    // Si el minijuego está activo en pantalla, las flechas mueven al personaje y no el libro.
+    if (document.body.classList.contains("game-active")) return;
 
     if (event.key === "ArrowRight") {
         event.preventDefault();
